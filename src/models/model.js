@@ -1,4 +1,4 @@
-import { generateConfirmationCode } from '../includes/helpers.js';
+import { generateConfirmationCode, yenToUsd } from '../includes/helpers.js';
 import { getDb as db } from './db-in-file.js';
 
 // ROUTE MODEL FUNCTIONS
@@ -27,6 +27,12 @@ export const getRoutesByRegion = async (region) => {
 
 export const getRoutesBySeason = async (season) => {
     return db().routes.filter(route => route.bestSeason.toLowerCase() == season.toLowerCase());
+};
+
+export const getRoutes = async (region, season) => {
+    return db().routes
+    .filter(route => route.bestSeason.toLowerCase() == season.toLowerCase())
+    .filter(route => route.region.toLowerCase() == region.toLowerCase());
 };
 
 export const getRoutesByMonth = async (month) => {
@@ -169,7 +175,7 @@ export const getTicketOptionsForRoute = async (routeId) => {
     return db().ticketClasses.map(tc => ({
         class: tc.class,
         name: tc.name,
-        price: route.distance * tc.pricePerKm,
+        price: yenToUsd(route.distance * tc.pricePerKm),
         amenities: tc.amenities,
         description: tc.description
     }));

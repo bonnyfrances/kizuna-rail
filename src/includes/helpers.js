@@ -26,4 +26,16 @@ const yenToUsd = (yen) => {
     return yen * exchangeRate;
 };
 
-export { generateConfirmationCode, kmToMiles, yenToUsd };
+const getMonthAbbr = (month) => {
+    const year = new Date().getFullYear();
+    const monthIndex = month - 1; // February (0-based)
+
+    const date = new Date(year, monthIndex); 
+
+    // console.log(date.getMonth()); 
+    // console.log(new Intl.DateTimeFormat('en-US', { month: 'short' }).format(date)); 
+    return new Intl.DateTimeFormat('en-US', { month: 'short' }).format(date);
+
+};
+
+export { generateConfirmationCode, kmToMiles, yenToUsd, getMonthAbbr };
